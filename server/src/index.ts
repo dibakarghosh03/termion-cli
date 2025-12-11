@@ -20,6 +20,11 @@ app.all("/api/auth/*splat", toNodeHandler(auth));
 
 app.use(express.json());
 
+app.get("/device", async (req, res) => {
+  const { user_code } = req.query;
+  res.redirect(`${process.env.CLIENT_URL}/device?user_code=${user_code}`);
+});
+
 app.listen(process.env.PORT, () => {
   console.log(`Application running on port: ${process.env.PORT}`);
 });
