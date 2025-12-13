@@ -26,13 +26,24 @@ export class AIService {
     messages: Array<any>,
     onChunk?: (chunk: string) => void,
     tools?: any,
-    onToolCall?: () => void,
+    onToolCall?: (toolCall: any) => void,
   ) {
     try {
       const streamConfig = {
         model: this.model,
         messages: messages,
+        tools: undefined,
+        steps: 0,
       };
+
+      if (tools && Object.keys(tools).length > 0) {
+        streamConfig.tools = tools;
+        streamConfig.steps = 5;
+
+        console.log(
+          chalk.gray(`[DEBUG] Tools enabled: ${Object.keys(tools).join(", ")}`),
+        );
+      }
 
       const result = streamText(streamConfig);
 
@@ -47,10 +58,34 @@ export class AIService {
 
       const fullResult = result;
 
+      const toolCalls = [];
+      const toolResults = [];
+
+      if (fullResult.steps && Array.isArray(fullResult.steps)) {
+        for (const step of fullResult.steps) {
+          if (step.toolCalls && step.toolCalls.length > 0) {
+            for (const toolCall of step.toolCalls) {
+              toolCalls.push(toolCall);
+
+              if (onToolCall) {
+                onToolCall(toolCall);
+              }
+            }
+          }
+
+          if (step.toolResults && step.toolResults.length > 0) {
+            toolResults.push(...step.toolResults);
+          }
+        }
+      }
+
       return {
         content: fullResponse,
         finishedResponse: fullResult.finishReason,
         usage: fullResult.usage,
+        toolCalls,
+        toolResults,
+        steps: fullResult.steps,
       };
     } catch (error: any) {
       console.error(chalk.red("AI Service Error: "), error.message);

@@ -5,6 +5,7 @@ import { getStoredToken } from "../../../lib/token";
 import prisma from "../../../lib/db";
 import { select } from "@clack/prompts";
 import { startChat } from "../../chat/chat-with-ai";
+import { startToolChat } from "../../chat/chat-with-ai-tool";
 
 const wakeUpAction = async () => {
   const token = await getStoredToken();
@@ -65,10 +66,10 @@ const wakeUpAction = async () => {
 
   switch (choice) {
     case "chat":
-      startChat("chat");
+      await startChat("chat");
       break;
     case "tool":
-      console.log(chalk.yellow("Tool selected"));
+      await startToolChat();
       break;
     case "agent":
       console.log(chalk.cyan("Agent selected"));
