@@ -1,7 +1,7 @@
 import { config } from "../../config/google.config";
 import { google } from "@ai-sdk/google";
 import { LanguageModelV2 } from "@ai-sdk/provider";
-import { ModelMessage, streamText } from "ai";
+import { convertToModelMessages, ModelMessage, streamText } from "ai";
 import chalk from "chalk";
 
 export class AIService {

@@ -5,6 +5,7 @@ import chalk from "chalk";
 import figlet from "figlet";
 import { Command } from "commander";
 import { login, logout, whoami } from "./commands/auth/login";
+import { wakeUp } from "./commands/ai/wakeUp";
 
 dotenv.config();
 
@@ -28,7 +29,8 @@ async function main() {
     .description("Termion CLI - A CLI based AI Tool")
     .addCommand(login)
     .addCommand(logout)
-    .addCommand(whoami);
+    .addCommand(whoami)
+    .addCommand(wakeUp);
 
   program.action(() => {
     program.help();
