@@ -6,6 +6,7 @@ import prisma from "../../../lib/db";
 import { select } from "@clack/prompts";
 import { startChat } from "../../chat/chat-with-ai";
 import { startToolChat } from "../../chat/chat-with-ai-tool";
+import { startAgentChat } from "../../chat/chat-with-ai-agent";
 
 const wakeUpAction = async () => {
   const token = await getStoredToken();
@@ -72,7 +73,7 @@ const wakeUpAction = async () => {
       await startToolChat();
       break;
     case "agent":
-      console.log(chalk.cyan("Agent selected"));
+      await startAgentChat();
       break;
   }
 };
